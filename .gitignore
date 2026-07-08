@@ -1,7 +1,11 @@
 # --- Material de instructor / clave: NUNCA al repo (CTF know-nothing) ---
 /GUIA-INSTRUCTOR.md
+Instructor/
 Estudiante/MODULOS.md
 Estudiante/flags.sha256
+
+# --- dev/meta: no seguir trackeando ---
+CLAUDE.md
 
 # --- Entornos y artefactos ---
 .venv/
