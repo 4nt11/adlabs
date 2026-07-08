@@ -1,0 +1,29 @@
+# --- Material de instructor / clave: NUNCA al repo (CTF know-nothing) ---
+/GUIA-INSTRUCTOR.md
+Estudiante/MODULOS.md
+Estudiante/flags.sha256
+
+# --- Entornos y artefactos ---
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# --- Botín / salidas de ataque que un alumno pueda dejar caer aqui ---
+loot/
+*.save
+*.ccache
+*.pfx
+*.kirbi
+*.ntds
+scan.txt
+users.txt
+asrep.txt
+kerb.txt
+
+# --- SO ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+# ============================================================================
+#  Arsenal Python — Lab AD ANTI.LOCAL
+#  Herramientas-LIBRERIA pip-instalables en un venv compartido.
+#
+#  >>> USA uv (rapido y resuelve bien). Si no, pip funciona pero es lento. <<<
+#     python3 -m venv .venv && source .venv/bin/activate
+#     pip install uv && uv pip install .          # recomendado
+#     # o simplemente:  pip install .
+#
+#  NetExec (nxc) NO va aqui: es una APP CLI con forks propios de impacket/certipy
+#  que chocan con los de PyPI y revientan el resolver. Instalala AISLADA con pipx:
+#     pipx install git+https://github.com/Pennyw0rth/NetExec
+#  (En Kali ya viene: `nxc`.)
+#
+#  NO son pip (instalar aparte):
+#     hashcat, john            -> sudo apt install hashcat john
+#     kerbrute                 -> binario Go (github.com/ropnop/kerbrute)
+#     gpp-decrypt              -> viene con Kali / o usa nxc -M gpp_password
+#  Git-only sin empaquetar (clonar a mano si los necesitas):
+#     pyGPOAbuse (M16)         -> git clone github.com/Hackndo/pyGPOAbuse
+#     timeroast  (Timeroast)   -> git clone github.com/SecuraBV/Timeroast
+#     PKINITtools (alt. M18)   -> certipy ya hace shadow-creds+PKINIT+UnPAC:
+#                                 `certipy shadow auto`
+# ============================================================================
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adlabs-arsenal"
+version = "2.0.0"
+description = "Arsenal ofensivo de Active Directory para el lab ANTI.LOCAL"
+requires-python = ">=3.10"
+
+# Cotas minimas (>=) a proposito: evitan que el resolver retroceda por decenas
+# de versiones viejas (error 'resolution-too-deep').
+dependencies = [
+    # --- Nucleo: Kerberos, dump de secretos, SMB/LDAP ---
+    "impacket>=0.12",        # GetNPUsers, GetUserSPNs, secretsdump, getST, addcomputer, rbcd, reg, smbserver
+    "minikerberos>=0.4",     # backend Kerberos (S4U, PKINIT)
+    # --- ACL / RBCD / Shadow Credentials / DACL (M09, M14, M15, M18) ---
+    "bloodyAD>=2.1",         # GenericAll, dacledit, RBCD, shadow-cred/KeyCredentialLink en una tool
+    # (pywhisker se saco: sobre-pineado y choca con certipy. Shadow creds ya lo hacen
+    #  certipy (`certipy shadow auto`) y bloodyAD. Si lo quieres igual: pipx install pywhisker)
+    # --- ADCS (M17, M18) ---
+    "certipy-ad>=5.0",       # ESC1-8, req/auth de certs, shadow auto, UnPAC-the-hash
+    # --- Enumeracion / recoleccion (M01, M02, M09) ---
+    "bloodhound>=1.7",       # bloodhound-python: ingestor del grafo AD
+    "ldap3>=2.9",            # cliente LDAP crudo
+    "ldapdomaindump>=0.10",  # volcado completo del dominio por LDAP
+    "adidnsdump>=1.4",       # enumeracion de DNS integrado en AD
+    # --- Coercion (concepto M11 / labs multi-host) ---
+    "coercer>=2.4",          # PetitPotam y familia
+    # --- Utilidades base ---
+    "dnspython>=2.6",
+    "pyasn1>=0.6.1",
+]
